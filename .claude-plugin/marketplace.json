@@ -1,0 +1,22 @@
+{
+  "name": "hano-finance",
+  "owner": {
+    "name": "Hano Studios",
+    "url": "https://github.com/HanoStudios"
+  },
+  "description": "Beginner-friendly portfolio analysis skills for Claude by Hannah Investiert x Hano Studios.",
+  "metadata": {
+    "description": "Beginner-friendly portfolio analysis skills for Claude by Hannah Investiert x Hano Studios.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "finance-skills",
+      "source": "./",
+      "description": "10 portfolio skills: /portfolio-report, /portfolio-xray, /valuation, /diversify, /stress-test, /stock-deep-dive, /catch-me-up, /bull-vs-bear, /money-calendar, /dashboard. Read-only, not financial advice.",
+      "version": "1.0.0",
+      "category": "finance",
+      "tags": ["finance", "portfolio", "etoro", "beginner"]
+    }
+  ]
+}

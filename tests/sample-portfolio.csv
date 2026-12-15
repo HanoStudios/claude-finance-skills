@@ -1,0 +1,7 @@
+Instrument,Ticker,Type,Units,Invested (USD),Current value (USD),Profit/Loss (%),Currency
+Apple,AAPL,Stock,15,2700,3200,18.5,USD
+NVIDIA,NVDA,Stock,14,1830,2600,42.0,USD
+iShares Core MSCI World UCITS ETF,IWDA.L,ETF,35,3760,4100,9.1,USD
+Allianz,ALV.DE,Stock,4,1550,1500,-3.2,EUR
+Bitcoin,BTC,Crypto,0.006,520,560,7.7,USD
+Cash,,Cash,,,250,,USD

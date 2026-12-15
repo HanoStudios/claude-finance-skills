@@ -1,0 +1,14 @@
+{
+  "name": "finance-skills",
+  "displayName": "Finance Skills",
+  "version": "1.0.0",
+  "description": "10 beginner-friendly portfolio skills for Claude: full PDF report, X-ray, valuation, diversification, stress test, stock deep dive, catch-me-up, bull vs bear, money calendar and dashboard. Read-only, information only, not financial advice.",
+  "author": {
+    "name": "Hannah Investiert x Hano Studios",
+    "url": "https://github.com/HanoStudios"
+  },
+  "homepage": "https://github.com/HanoStudios/claude-finance-skills",
+  "repository": "https://github.com/HanoStudios/claude-finance-skills",
+  "license": "MIT",
+  "keywords": ["finance", "portfolio", "etoro", "investing", "beginner", "skills"]
+}
