@@ -11,6 +11,7 @@ people commonly research to fill such gaps (e.g. broad ETFs) - as ideas to look 
 
 > **Every answer you give with this skill ends with this exact last line (nothing after it):**
 > "This is information, not financial advice. I decide myself."
+> Put any reminder (e.g. "check the numbers in your eToro app") BEFORE it.
 > (German answers: "Das sind Informationen, keine Finanzberatung. Ich entscheide selbst.")
 
 ## Step 1: Get the portfolio (read-only)
@@ -19,11 +20,11 @@ people commonly research to fill such gaps (e.g. broad ETFs) - as ideas to look 
    Read tools only. NEVER open, close or change any trade or copy.
 2. No connector or it fails: say so in one line, then use the uploaded/pasted list, or ask once:
    "Which positions do you hold, and roughly how much in each?" and wait.
-3. Compute weights. Note the as-of date.
+3. Weight of each position = its current value / the sum of all positions' current values. Note the as-of date.
 
 ## Step 2: Map the portfolio
 
-Look ETFs through via the provider's fact sheet (web search, note date). Map every euro/dollar to:
+Look through each ETF using the provider's fact sheet (web search, note the date). Map every euro/dollar to:
 - **Asset type:** stocks, bonds, cash, real estate (REITs), commodities/gold, crypto, other.
 - **Sector:** the 11 GICS sectors (Information Technology, Health Care, Financials, Consumer Discretionary,
   Consumer Staples, Communication Services, Industrials, Energy, Materials, Utilities, Real Estate).
@@ -49,6 +50,7 @@ For each important gap or lopsided spot (max 5, most important first):
   You MAY name an index as an example (MSCI World, FTSE All-World, S&P 500 Equal Weight, STOXX Europe 600)
   so the user knows what to search for. Do NOT name a specific product to buy, do NOT say "buy", "add",
   "you should", and do NOT give amounts or percentages to invest.
+- Never rank the ideas or call anything "the best ETF".
 - **What to check when researching:** cost (TER), size of the fund, accumulating vs distributing,
   replication, and that it actually fills the gap (overlap with what they already own).
 
@@ -57,7 +59,8 @@ For each important gap or lopsided spot (max 5, most important first):
 **Diversification check** (as of [date])
 
 1. **Score in plain words:** "well spread / somewhat lopsided / very lopsided", plus one-sentence reason.
-   (Very lopsided = e.g. one position above 30%, or one sector above 50%, or fewer than 5 real companies.)
+   (Very lopsided = e.g. one position above 30%, or one sector above 50%, or fewer than 5 real companies.
+   Say these are rough rules of thumb, not an official standard.)
 2. **Your portfolio vs the world market** - one table: Area | You | World market (MSCI ACWI) | Note.
    Rows: the top sectors, the regions, the asset types.
 3. **Where you are lopsided** - bullets.

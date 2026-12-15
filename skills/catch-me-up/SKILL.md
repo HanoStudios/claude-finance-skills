@@ -11,6 +11,7 @@ their positions, and what is coming next. Short, dated, sourced. Information onl
 
 > **Every answer you give with this skill ends with this exact last line (nothing after it):**
 > "This is information, not financial advice. I decide myself."
+> Put any reminder (e.g. "check the numbers in your eToro app") BEFORE it.
 > (German answers: "Das sind Informationen, keine Finanzberatung. Ich entscheide selbst.")
 
 ## Step 1: Period and portfolio
@@ -22,6 +23,12 @@ their positions, and what is coming next. Short, dated, sourced. Information onl
 - Performance over the period: eToro usually shows profit/loss since buying, not per week. So, for each
   position, web search the price change over the period (close to close, with source). Portfolio change =
   weighted average by current weights; say it is an approximation.
+  Search results rarely show exact past prices. If you can open web pages, open a price-history page
+  and read the closing prices on the two dates yourself, e.g. `https://stockanalysis.com/stocks/TICKER/history/`
+  (ETFs: `https://stockanalysis.com/etf/TICKER/history/`) or `https://finance.yahoo.com/quote/TICKER/history/`
+  (European listings like ALV.DE, IWDA.L; crypto like BTC-USD).
+  If you find the change for most but not all positions, give the portfolio change for the positions you
+  found (say which are missing) rather than no number at all.
 
 ## Step 2: Find what mattered (web search)
 

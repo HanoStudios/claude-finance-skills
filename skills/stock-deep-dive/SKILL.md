@@ -11,6 +11,7 @@ the business, its numbers, how it is valued, what is happening, and what to watc
 
 > **Every answer you give with this skill ends with this exact last line (nothing after it):**
 > "This is information, not financial advice. I decide myself."
+> Put any reminder (e.g. "check the numbers in your eToro app") BEFORE it.
 > (German answers: "Das sind Informationen, keine Finanzberatung. Ich entscheide selbst.")
 
 ## Step 1: Which company?
@@ -29,6 +30,9 @@ the business, its numbers, how it is valued, what is happening, and what to watc
 2. **Key numbers (last 3 fiscal years + last 12 months):** revenue, revenue growth %, operating margin %,
    net profit, free cash flow, net debt (or net cash). Source: company reports or a named data site.
 3. **Valuation:** P/E, forward P/E, P/S, dividend yield, each vs sector and own 5-year average (named source).
+   Search results often show old cached numbers. If you can open web pages, open the data page directly,
+   e.g. `https://stockanalysis.com/stocks/TICKER/statistics/` or
+   `https://finance.yahoo.com/quote/TICKER/key-statistics/`, and say how old each number is.
 4. **Latest news:** 3-5 most important items of the last 60 days, each "what happened - why it matters
    (Source, DD Mon YYYY)". Include the latest quarterly results: better or worse than expected and guidance.
 5. **Share price:** 12-month and 5-year change in % (date range + source).
@@ -64,6 +68,8 @@ As of [date] | Sources listed at the end
 This is information, not financial advice. I decide myself.
 ```
 Explain every finance word the first time, in brackets. No emojis in the PDF.
+Length: 2-3 pages, never more. After making the PDF, check its page count. If it is longer than 3 pages,
+shorten (business section to one paragraph, 3 news, 3 risks, shorter "Words explained") and make it again.
 
 ## Step 4: Check (before making the PDF)
 
@@ -77,9 +83,10 @@ Explain every finance word the first time, in brackets. No emojis in the PDF.
 ## Step 5: Make the PDF
 
 1. Save the report as Markdown, e.g. `deep-dive-TICKER-YYYY-MM-DD.md`.
-2. Run `python scripts/make_pdf.py deep-dive-TICKER-YYYY-MM-DD.md deep-dive-TICKER-YYYY-MM-DD.pdf`
+2. Run with python3 (or python): `python3 scripts/make_pdf.py deep-dive-TICKER-YYYY-MM-DD.md deep-dive-TICKER-YYYY-MM-DD.pdf`
    (script in this skill's folder; use its full path). Use "---pagebreak---" between pages if helpful.
-3. If the script fails, create the PDF another way. If you cannot create files at all, show the full report
+3. If it says reportlab is missing, run `pip install reportlab` and try again. If the script still fails,
+   create the PDF another way. If you cannot create files at all, show the full report
    in the chat and add: "To get a PDF, turn on 'Code execution and file creation' in Settings >
    Capabilities and ask me again."
 4. In the chat, give the PDF plus the "In 30 seconds" block as a preview.

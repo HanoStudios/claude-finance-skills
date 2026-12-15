@@ -12,6 +12,7 @@ verdict ("looks cheap / about normal / looks expensive compared with ..."). Neve
 
 > **Every answer you give with this skill ends with this exact last line (nothing after it):**
 > "This is information, not financial advice. I decide myself."
+> Put any reminder (e.g. "check the numbers in your eToro app") BEFORE it.
 > (German answers: "Das sind Informationen, keine Finanzberatung. Ich entscheide selbst.")
 
 ## Step 1: Which stocks?
@@ -43,6 +44,12 @@ Then for comparison:
 
 Good sources: Yahoo Finance, Morningstar, Macrotrends, MarketWatch, company investor relations,
 FactSet/Refinitiv summaries in news articles. Write the date next to every number.
+Search results often show old cached numbers. If you can open web pages, open the data page directly
+and use today's values, for example (replace TICKER, e.g. AAPL):
+- `https://stockanalysis.com/stocks/TICKER/statistics/` (P/E, forward P/E, PEG, P/S, dividend yield)
+- `https://finance.yahoo.com/quote/TICKER/key-statistics/` (same numbers; European tickers like ALV.DE)
+- `https://www.macrotrends.net` and search "TICKER PE ratio" (history for the 5-year average)
+Prefer numbers dated within the last 7 days. If a number is older or undated, say so next to it.
 If two sources disagree a lot (more than ~15%), show both and say why that can happen (different profit
 definitions, adjusted vs reported earnings).
 Negative profit: write "n/a (loss)" for P/E and PEG and explain in one line.

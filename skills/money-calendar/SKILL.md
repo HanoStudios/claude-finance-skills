@@ -11,6 +11,7 @@ date, each with a source and a clear "confirmed" or "expected" label.
 
 > **Every answer you give with this skill ends with this exact last line (nothing after it):**
 > "This is information, not financial advice. I decide myself."
+> Put any reminder (e.g. "check the numbers in your eToro app") BEFORE it.
 > (German answers: "Das sind Informationen, keine Finanzberatung. Ich entscheide selbst.")
 
 ## Step 1: Period and positions
@@ -65,7 +66,9 @@ This is information, not financial advice. I decide myself.
 
 - [ ] Every row has a date inside the period, a source, and a status. Weekdays match the dates.
 - [ ] Every stock in the portfolio has at least its earnings date (or "no date found" stated below the table).
-- [ ] Dividend amounts and dates come from a source; estimates are marked.
+- [ ] Dividend amounts and dates come from a source; estimates are marked. Cross-check every dividend
+      amount with the company's investor relations page or a second source. If they disagree, or the
+      amount looks unusual compared with past payments, write "please check" instead of "confirmed".
 - [ ] No buy/sell/hold advice (e.g. never "buy before the ex-date"). Ends with the not-advice line.
 
 ## Rules (always)

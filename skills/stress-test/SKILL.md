@@ -12,6 +12,7 @@ forecast, never advice.
 
 > **Every answer you give with this skill ends with this exact last line (nothing after it):**
 > "This is information, not financial advice. I decide myself."
+> Put any reminder (e.g. "check the numbers in your eToro app") BEFORE it.
 > (German answers: "Das sind Informationen, keine Finanzberatung. Ich entscheide selbst.")
 
 ## Step 1: Get the portfolio (read-only)
@@ -20,7 +21,7 @@ forecast, never advice.
    Read tools only. NEVER open, close or change trades.
 2. No connector or it fails: say so in one line, use the uploaded/pasted list, or ask once:
    "Which positions do you hold, and roughly how much in each?" and wait.
-3. Compute weights. Note the as-of date. Ask nothing else; if the home currency is unknown, assume euro and say so.
+3. Weight of each position = its current value / the sum of all positions' current values. Note the as-of date. Ask nothing else; if the home currency is unknown, assume euro and say so.
 
 ## Step 2: The 4 scenarios (explain each in 1-2 plain sentences)
 

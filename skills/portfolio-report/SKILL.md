@@ -12,6 +12,7 @@ You give information only. You never tell the user to buy, sell or hold.
 
 > **Every answer you give with this skill ends with this exact last line (nothing after it):**
 > "This is information, not financial advice. I decide myself."
+> Put any reminder (e.g. "check the numbers in your eToro app") BEFORE it.
 > (German answers: "Das sind Informationen, keine Finanzberatung. Ich entscheide selbst.")
 
 ## Step 1: Get the portfolio (read-only)
@@ -26,7 +27,8 @@ You give information only. You never tell the user to buy, sell or hold.
    (an uploaded CSV/Excel export, a screenshot, or a pasted list). If nothing was given, ask ONE question:
    "Which positions do you hold? Paste a list like: Apple 1,200 EUR, Nvidia 800 EUR, MSCI World ETF 3,000 EUR."
    Then wait for the answer.
-3. Calculate each position's weight = current value / total invested value (without cash). Sort positions
+3. Calculate each position's weight = its current value / the sum of the current values of all positions
+   (without cash). Sort positions
    from largest to smallest weight. If there are more than 12 positions, cover the top 12 in full and the
    rest in one short table at the end ("Smaller positions").
 4. Write down the date and time you read the data. This is the "as of" date for the whole report.
@@ -41,8 +43,13 @@ For EACH position, search the web. Use fresh sources and always note the source 
   Handelsblatt, the ETF provider's own page. Avoid forums and unsourced blogs.
 - **Past 12 months:** price change in % over 12 months (state the date range and source) and the 2-3 main
   drivers (earnings, products, rates, lawsuits, sector trends). If you find no ready-made 12-month figure,
-  look up the closing price about one year ago and the latest price (each with source and date) and
-  calculate it. Only if both fail, write "not found".
+  you MUST open a price-history page (below), read the closing price about one year ago and the latest
+  closing price, and calculate it (say "calculated from closing prices, [source]"). Write "not found" only
+  if the price-history pages could not be opened.
+  Search results rarely show exact past prices. If you can open web pages, open a price-history page
+  and read the closing prices on the two dates yourself, e.g. `https://stockanalysis.com/stocks/TICKER/history/`
+  (ETFs: `https://stockanalysis.com/etf/TICKER/history/`) or `https://finance.yahoo.com/quote/TICKER/history/`
+  (European listings like ALV.DE, IWDA.L; crypto like BTC-USD).
 - **Key risks:** 2-3 concrete risks in plain words (e.g. "70% of sales come from one customer").
 - **Chances:** 2-3 concrete opportunities in plain words.
 - **Outlook for next year:** what the company itself guided, what analysts on average expect (say "analysts
@@ -62,6 +69,7 @@ Use the structure in `templates/report-template.md` (in this skill's folder) exa
 - Total length 3-5 pages. Keep the summary alone on page 1 (page break after it). If it gets longer,
   shorten the position sections (2 news each, shorter risks/chances), not the summary.
 - No emojis in the PDF (PDF fonts cannot show them).
+- In Step 5, check the PDF's page count (the helper prints it). More than 5 pages: shorten and make it again.
 
 ## Step 4: Check (do this before you make the PDF)
 
@@ -77,10 +85,11 @@ Go through this list and fix anything that fails:
 ## Step 5: Make the PDF
 
 1. Save the finished report as Markdown, e.g. `portfolio-report-YYYY-MM-DD.md`.
-2. Run the helper: `python scripts/make_pdf.py portfolio-report-YYYY-MM-DD.md portfolio-report-YYYY-MM-DD.pdf`
+2. Run the helper with python3 (or python): `python3 scripts/make_pdf.py portfolio-report-YYYY-MM-DD.md portfolio-report-YYYY-MM-DD.pdf`
    (the script is in this skill's folder; use its full path). It supports headings, bullets, tables,
    bold text, notes ("> ...") and page breaks ("---pagebreak---").
-3. If the script does not work, create the PDF another way (for example with your own PDF tools).
+3. If it says reportlab is missing, run `pip install reportlab` and try again. If the script still does not
+   work, create the PDF another way (for example with your own PDF tools).
 4. If you cannot create files at all (file creation / code execution is off), show the full report in the
    chat in the same structure and add one line: "To get a PDF, turn on 'Code execution and file creation'
    in Settings > Capabilities and ask me again."

@@ -3,6 +3,7 @@
 **10 ready-made skills that turn Claude into your personal portfolio analyst.**
 Type `/portfolio-report` and Claude reads your eToro portfolio (read-only), searches the latest news,
 and hands you a finished, sourced PDF report. No long prompts, no coding.
+(Needs "Code execution and file creation" switched on, see [Before you start](#before-you-start).)
 
 *A free project by Hannah Investiert x Hano Studios.*
 
@@ -120,7 +121,7 @@ amount), US and European central bank meetings, big data like inflation and jobs
 "confirmed" or "expected", with a source.
 
 **10. `/dashboard`: your live dashboard**
-A clean, phone-friendly dashboard: total value and profit/loss, a 3-line summary, a ring chart by sector,
+A clean, phone-friendly dashboard (a fresh snapshot each time you run it): total value and profit/loss, a 3-line summary, a ring chart by sector,
 a bar chart of how each position is doing, and a table. In the Claude app it opens right in the chat. Type
 `/dashboard` again anytime to refresh it.
 
@@ -136,7 +137,7 @@ You need:
    Capabilities**, turn on **Code execution and file creation** (may be called "Create and edit files").
    Team/Enterprise: your admin must allow it.
 3. **The eToro connector** (recommended): **Settings > Connectors**, search "eToro", **Connect**, log in on
-   eToro's own page. It is read-only. Without it, the skills ask you for your positions instead.
+   eToro's own page. Claude can only look, not trade. Without it, the skills ask you for your positions instead.
 4. **A computer for the one-time install.** Installing works in claude.ai in the browser or in the Claude
    desktop app. After that, you can use the skills on your phone too.
 
@@ -159,15 +160,15 @@ Step by step:
    ```
    HanoStudios/claude-finance-skills
    ```
-6. **Finance Skills** now appears in the list. Click it to see what it contains, then click **Add**.
+6. **Finance Skills** (finance-skills) now appears in the list. Click it to see what it contains, then click **Add**.
 7. Done! Open a **new chat**, type **/** and you'll see the skills, e.g. **portfolio-report**, marked with
    the plugin name "finance-skills".
 
 Prefer having Claude walk you through it? Paste **Prompt B** from [INSTALL-PROMPT.md](INSTALL-PROMPT.md)
 into a new chat. Claude can't click for you, but it guides you one step at a time and checks the result.
 
-> Why can't Claude install it from a chat? In the Claude app, plugins and skills are added through the
-> Customize page, not from a message. That's an app rule, not something we can change.
+> Why can't Claude install it from a chat? The Claude app documents adding plugins and skills through the
+> Customize page, not from a chat message. So this part is a few clicks, done once.
 > Source: [Claude docs: Plugins](https://claude.com/docs/plugins/overview).
 
 ---
@@ -206,13 +207,13 @@ claude plugin marketplace add HanoStudios/claude-finance-skills
 claude plugin install finance-skills@hano-finance
 ```
 
-Then just type **`/portfolio-report`**. In Claude Code, plugin skills officially carry the plugin name in
-front (`/finance-skills:portfolio-report`). In our test, the short name `/portfolio-report` worked too. If
-it doesn't for you, type `/portfolio` and pick the skill from the menu, or type the full name.
+In Claude Code, plugin skills carry the plugin name in front: **`/finance-skills:portfolio-report`**.
+You don't need to type all of it: type `/portfolio` and pick the skill from the menu. (In our test with
+Claude Code 2.1.312, the short `/portfolio-report` worked too.)
 ([Claude Code docs: skills](https://code.claude.com/docs/en/skills),
 [plugins](https://code.claude.com/docs/en/plugins/install))
 
-Update later: `claude plugin update finance-skills@hano-finance`. Remove: `claude plugin uninstall finance-skills`.
+Update later: `claude plugin update finance-skills@hano-finance`. Remove: `claude plugin uninstall finance-skills@hano-finance`.
 
 Want the exact short names (`/portfolio-report`) without the prefix? Copy the folders from `skills/` into
 `~/.claude/skills/` instead of installing the plugin. Personal skills don't get a prefix.
@@ -316,7 +317,7 @@ skill (see Plan B).
 
 **How do I update or remove it?**
 Claude app: **Customize > Plugins > Finance Skills**: switch it off or remove it. Claude Code:
-`claude plugin update finance-skills@hano-finance` or `claude plugin uninstall finance-skills`.
+`claude plugin update finance-skills@hano-finance` or `claude plugin uninstall finance-skills@hano-finance`.
 
 **Does it work in other languages?**
 Yes. Write in your language and the answer follows. The PDF uses your language too.

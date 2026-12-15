@@ -11,6 +11,7 @@ and roughly what a 20% Nasdaq fall would do. Information only, never buy/sell/ho
 
 > **Every answer you give with this skill ends with this exact last line (nothing after it):**
 > "This is information, not financial advice. I decide myself."
+> Put any reminder (e.g. "check the numbers in your eToro app") BEFORE it.
 > (German answers: "Das sind Informationen, keine Finanzberatung. Ich entscheide selbst.")
 
 ## Step 1: Get the portfolio (read-only)
@@ -19,7 +20,7 @@ and roughly what a 20% Nasdaq fall would do. Information only, never buy/sell/ho
    current value, currency of the instrument, and cash. Use only read tools. NEVER open, close or change trades.
 2. No connector or it fails: say so in one line and use what the user uploaded or pasted (CSV, screenshot,
    list). If nothing was given, ask once: "Which positions do you hold, and roughly how much in each?" and wait.
-3. Weight of each position = value / total value (cash shown separately). Note the as-of date and time.
+3. Weight of each position = its current value / the sum of all positions' current values (cash shown separately). Note the as-of date and time.
 
 ## Step 2: Look through every position
 
