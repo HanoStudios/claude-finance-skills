@@ -4,7 +4,7 @@
     python3 tools/build_zips.py
 
 Creates:
-    dist/finance-skills-all-in-one.zip   all 10 skills as one plugin  (Claude app: Add > Upload plugin)
+    dist/finance-skills-3.zip            all 3 skills as one plugin  (Claude app: Add > Upload plugin)
     dist/skills/<skill-name>.zip         one skill per ZIP              (Claude app: Add > Upload skill)
 
 Structure (what the Claude app expects):
@@ -53,7 +53,7 @@ def build_skill_zips():
 
 
 def build_plugin_zip():
-    target = DIST / "finance-skills-all-in-one.zip"
+    target = DIST / "finance-skills-3.zip"
     parts = [ROOT / ".claude-plugin" / "plugin.json", ROOT / ".claude-plugin" / "icon.png", ROOT / "README.md", ROOT / "LICENSE"]
     with zipfile.ZipFile(target, "w") as zf:
         for f in parts:
@@ -67,4 +67,4 @@ if __name__ == "__main__":
     names = build_skill_zips()
     plugin = build_plugin_zip()
     print(f"Built {len(names)} skill ZIPs in dist/skills/: {', '.join(names)}")
-    print(f"Built all-in-one plugin ZIP: {plugin.relative_to(ROOT)}")
+    print(f"Built 3-skill plugin ZIP: {plugin.relative_to(ROOT)}")

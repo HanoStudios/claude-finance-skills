@@ -15,10 +15,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EXPECTED = [  # the 10 skills, ranked (same order as README and the guide)
-    "portfolio-report", "portfolio-xray", "valuation", "diversify", "stress-test",
-    "stock-deep-dive", "catch-me-up", "bull-vs-bear", "money-calendar", "dashboard",
-]
+EXPECTED = ["portfolio-report", "portfolio-xray", "valuation"]  # the 3 skills, ranked (same order as README and the guide)
 NOT_ADVICE = "This is information, not financial advice. I decide myself."
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 errors, passed = [], 0
@@ -46,7 +43,7 @@ def frontmatter(text):
 
 # 1. Skills
 found = sorted(p.name for p in (ROOT / "skills").iterdir() if p.is_dir())
-check(found == sorted(EXPECTED), f"skills folder should hold exactly the 10 skills, found {found}")
+check(found == sorted(EXPECTED), f"skills folder should hold exactly the 3 skills, found {found}")
 for name in EXPECTED:
     md = ROOT / "skills" / name / "SKILL.md"
     check(md.is_file(), f"{name}: SKILL.md missing")
@@ -71,12 +68,6 @@ for name in EXPECTED:
     # every file the skill mentions must exist inside the skill folder
     for ref in re.findall(r"`((?:scripts|templates|reference)/[\w.\-/]+)`", text):
         check((md.parent / ref).is_file(), f"{name}: mentions {ref} but the file is missing")
-
-# shared helper copies must be identical
-pairs = [("portfolio-report/scripts/make_pdf.py", "stock-deep-dive/scripts/make_pdf.py"),
-         ("portfolio-xray/reference/scenario-assumptions.md", "stress-test/reference/scenario-assumptions.md")]
-for a, b in pairs:
-    check((ROOT / "skills" / a).read_bytes() == (ROOT / "skills" / b).read_bytes(), f"{a} and {b} differ")
 
 # 2. Plugin + marketplace manifests
 plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
@@ -108,20 +99,22 @@ for name in EXPECTED:
                      if p.is_file() and p.name != ".DS_Store" and "__pycache__" not in p.parts)
         check(sorted(names) == src, f"{z.name}: out of date with skills/{name} (rebuild)")
         check(zf.read(f"{name}/SKILL.md") == (ROOT / "skills" / name / "SKILL.md").read_bytes(), f"{z.name}: SKILL.md out of date")
-allz = dist / "finance-skills-all-in-one.zip"
-check(allz.is_file(), "all-in-one ZIP missing")
+allz = dist / "finance-skills-3.zip"
+check(allz.is_file(), "finance-skills-3.zip missing")
 if allz.is_file():
     with zipfile.ZipFile(allz) as zf:
         names = zf.namelist()
-        check(zf.testzip() is None, "all-in-one ZIP corrupt")
-        check("finance-skills/.claude-plugin/plugin.json" in names, "all-in-one: plugin.json must be at finance-skills/.claude-plugin/plugin.json")
-        check(sum(n.endswith(".claude-plugin/plugin.json") for n in names) == 1, "all-in-one: exactly one plugin.json")
+        check(zf.testzip() is None, "finance-skills-3.zip corrupt")
+        check("finance-skills/.claude-plugin/plugin.json" in names, "3-skill ZIP: plugin.json must be at finance-skills/.claude-plugin/plugin.json")
+        check(sum(n.endswith(".claude-plugin/plugin.json") for n in names) == 1, "3-skill ZIP: exactly one plugin.json")
         for name in EXPECTED:
-            check(f"finance-skills/skills/{name}/SKILL.md" in names, f"all-in-one: {name} missing")
+            check(f"finance-skills/skills/{name}/SKILL.md" in names, f"3-skill ZIP: {name} missing")
             check(zf.read(f"finance-skills/skills/{name}/SKILL.md") == (ROOT / "skills" / name / "SKILL.md").read_bytes(),
-                  f"all-in-one: {name} out of date")
-        check(json.loads(zf.read("finance-skills/.claude-plugin/plugin.json")) == plugin, "all-in-one: plugin.json out of date")
-        check(not any(n.startswith("finance-skills/bin/") for n in names), "all-in-one: no bin/ folder allowed")
+                  f"3-skill ZIP: {name} out of date")
+        check(json.loads(zf.read("finance-skills/.claude-plugin/plugin.json")) == plugin, "3-skill ZIP: plugin.json out of date")
+        check(plugin.get("version") == "1.1.0" and market["plugins"][0].get("version") == "1.1.0", "version must be 1.1.0 in plugin.json and marketplace.json")
+        check(sum(n.endswith("/SKILL.md") for n in names) == len(EXPECTED), "3-skill ZIP: must hold exactly the 3 skills")
+        check(not any(n.startswith("finance-skills/bin/") for n in names), "3-skill ZIP: no bin/ folder allowed")
 
 # 4. Optional: render a PDF with the helper
 if "--pdf" in sys.argv:
